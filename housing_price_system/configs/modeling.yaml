@@ -1,0 +1,44 @@
+target:
+  name: "deal_unit_price"
+  transform: "log1p"
+
+split:
+  strategy: "time_based"
+  train_until: "2024-12-31"
+  test_from: "2025-01-01"
+
+baseline_model:
+  family: "xgboost"
+  params:
+    objective: "reg:squarederror"
+    max_depth: 5
+    learning_rate: 0.03
+    n_estimators: 800
+    min_child_weight: 5
+    reg_alpha: 0.05
+    reg_lambda: 1.0
+    subsample: 0.85
+    colsample_bytree: 0.85
+
+metrics:
+  - "mae"
+  - "mape"
+  - "r2"
+  - "within_5pct_rate"
+  - "within_10pct_rate"
+
+model_routing:
+  priority:
+    - "L4_area_model"
+    - "L3_city_model"
+    - "L2_city_cluster_model"
+    - "L1_national_model"
+
+macro_features:
+  enabled: true
+  population_inflow_features:
+    - "resident_population_delta"
+    - "estimated_net_inflow"
+    - "estimated_net_inflow_rate"
+    - "urbanization_rate"
+    - "new_urban_jobs"

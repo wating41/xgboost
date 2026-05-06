@@ -1,0 +1,59 @@
+categories:
+  metro:
+    amap_keywords: ["地铁站"]
+    amap_types: ["150500"]
+    feature_group: "traffic"
+  bus_stop:
+    amap_keywords: ["公交站"]
+    amap_types: ["150700"]
+    feature_group: "traffic"
+  mall:
+    amap_keywords: ["购物中心", "商场", "购物广场"]
+    feature_group: "commercial"
+  supermarket:
+    amap_keywords: ["超市"]
+    feature_group: "commercial"
+  restaurant:
+    amap_keywords: ["餐饮", "美食"]
+    feature_group: "commercial"
+  convenience:
+    amap_keywords: ["便利店"]
+    feature_group: "commercial"
+  coffee:
+    amap_keywords: ["咖啡"]
+    feature_group: "commercial"
+  bank:
+    amap_keywords: ["银行"]
+    feature_group: "commercial"
+  primary_school:
+    amap_keywords: ["小学"]
+    feature_group: "education"
+  middle_school:
+    amap_keywords: ["中学", "初中"]
+    feature_group: "education"
+  kindergarten:
+    amap_keywords: ["幼儿园"]
+    feature_group: "education"
+  hospital:
+    amap_keywords: ["医院"]
+    feature_group: "medical"
+  tier3_hospital:
+    amap_keywords: ["三甲医院"]
+    feature_group: "medical"
+  park:
+    amap_keywords: ["公园"]
+    feature_group: "ecology"
+  office:
+    amap_keywords: ["写字楼", "办公楼"]
+    feature_group: "industry"
+  tech_park:
+    amap_keywords: ["产业园", "科技园", "软件园"]
+    feature_group: "industry"
+
+radii_m:
+  small_walk: 300
+  walk: 500
+  neighborhood: 1000
+  local_drive: 3000
+  area: 5000
+

@@ -1,0 +1,31 @@
+city_id: "610100"
+city_name: "西安市"
+province: "陕西省"
+city_tier: "new_first_tier"
+validation_role: "phase_1_primary"
+
+districts:
+  - name: "雁塔区"
+  - name: "高新区"
+  - name: "曲江新区"
+  - name: "经开区"
+  - name: "浐灞国际港"
+  - name: "长安区"
+  - name: "碑林区"
+  - name: "莲湖区"
+  - name: "未央区"
+  - name: "灞桥区"
+
+key_business_areas:
+  - name: "高新三期"
+    level: "L4_candidate"
+    aliases: ["丝路科学城", "CID", "未来之瞳"]
+  - name: "曲江二期"
+    level: "benchmark_area"
+  - name: "软件新城"
+    level: "benchmark_area"
+  - name: "经开凤城路"
+    level: "benchmark_area"
+  - name: "航天城"
+    level: "benchmark_area"
+

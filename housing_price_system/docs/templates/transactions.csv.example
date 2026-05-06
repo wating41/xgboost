@@ -1,0 +1,3 @@
+transaction_id,city_id,community_id,source,source_url,deal_date,deal_total_price,deal_unit_price,area_sqm,layout_text,room_count,bathroom_count,floor_text,floor_no,total_floor,floor_ratio,orientation,decoration,has_elevator,build_year
+xa-demo-tx-001,610100,xa-demo-community-001,lianjia,https://example.com,2025-01-15,260,25000,104,三室两厅,3,2,中楼层,12,26,0.4615,南北,精装,是,2020
+

@@ -1,0 +1,89 @@
+name: housing-price-system
+
+services:
+  postgis:
+    image: ${POSTGRES_IMAGE:-postgis/postgis:16-3.4}
+    container_name: housing-postgis
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-housing_price}
+      POSTGRES_USER: ${POSTGRES_USER:-housing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-housing}
+    ports:
+      - "${POSTGRES_HOST_PORT:-55432}:5432"
+    volumes:
+      - housing_postgis_data:/var/lib/postgresql/data
+      - ../sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-housing} -d ${POSTGRES_DB:-housing_price}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mlflow:
+    image: ${MLFLOW_IMAGE:-ghcr.io/mlflow/mlflow:latest}
+    container_name: housing-mlflow
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --default-artifact-root
+      - /mlflow/artifacts
+    ports:
+      - "${MLFLOW_HOST_PORT:-5001}:5000"
+    volumes:
+      - housing_mlflow_data:/mlflow
+    depends_on:
+      postgis:
+        condition: service_healthy
+
+  superset:
+    image: ${SUPERSET_IMAGE:-apache/superset:latest}
+    container_name: housing-superset
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-change-me-in-local-env}
+      ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+      ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@example.com}
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        superset db upgrade &&
+        superset fab create-admin \
+          --username "$$ADMIN_USERNAME" \
+          --firstname Housing \
+          --lastname Admin \
+          --email "$$ADMIN_EMAIL" \
+          --password "$$ADMIN_PASSWORD" || true &&
+        superset init &&
+        superset run -h 0.0.0.0 -p 8088
+    ports:
+      - "${SUPERSET_HOST_PORT:-8088}:8088"
+    volumes:
+      - housing_superset_home:/app/superset_home
+    depends_on:
+      postgis:
+        condition: service_healthy
+
+  prefect:
+    image: ${PREFECT_IMAGE:-prefecthq/prefect:3-latest}
+    container_name: housing-prefect
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "${PREFECT_HOST_PORT:-4200}:4200"
+    volumes:
+      - housing_prefect_data:/root/.prefect
+    depends_on:
+      postgis:
+        condition: service_healthy
+
+volumes:
+  housing_postgis_data:
+  housing_mlflow_data:
+  housing_superset_home:
+  housing_prefect_data:

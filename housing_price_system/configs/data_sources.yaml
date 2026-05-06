@@ -1,0 +1,31 @@
+sources:
+  lianjia:
+    role: "primary_transaction_source"
+    data_types: ["second_hand_transaction", "listing_snapshot"]
+    trust_level: 5
+    enabled: true
+  official_registration:
+    role: "authoritative_baseline"
+    data_types: ["new_home_transaction", "registration"]
+    trust_level: 5
+    enabled: false
+  anjuke:
+    role: "fallback_coverage_source"
+    data_types: ["listing", "new_home", "community"]
+    trust_level: 3
+    enabled: false
+  amap:
+    role: "poi_and_route_source"
+    data_types: ["poi", "geocode", "route"]
+    trust_level: 5
+    enabled: true
+  statistics:
+    role: "macro_feature_source"
+    data_types: ["gdp", "population", "population_inflow", "income", "employment", "housing_market", "policy"]
+    trust_level: 4
+    enabled: true
+    primary_sources:
+      - "国家统计局"
+      - "省级统计局"
+      - "城市统计局"
+      - "国民经济和社会发展统计公报"
