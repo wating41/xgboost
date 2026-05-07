@@ -158,6 +158,7 @@ model*.json
 # R tests
 *.htm
 *.html
+!housing_price_system/portal/index.html
 *.libsvm
 *.rds
 Rplots.pdf

@@ -142,3 +142,5 @@
 | 2026-04-29 | 建立数据来源登记、采集任务表和高德 API 客户端骨架 | `housing_price_system/sql/003_collection_jobs.sql`、`housing_price_system/data_pipeline/amap_client.py` |
 | 2026-04-29 | 增加小区高德地理编码任务入口和人工复核队列表 | `housing_price_system/data_pipeline/geocode_communities.py`、`housing_price_system/sql/003_collection_jobs.sql` |
 | 2026-05-02 | 引入开源 Web 管理栈：MLflow、Superset、Prefect、PostGIS | `housing_price_system/infra/docker-compose.web.yml`、`housing_price_system/docs/web_stack.md` |
+| 2026-05-07 | 增加体验入口 Portal、MLflow 样例实验、Prefect 样例流程、Superset SQL 模板 | `housing_price_system/portal/`、`housing_price_system/models/run_demo_mlflow.py`、`housing_price_system/flows/demo_flow.py`、`housing_price_system/docs/superset_queries.sql` |
+| 2026-05-07 | 修复 Superset PostgreSQL 驱动和本地 demo 命令模块路径 | `housing_price_system/infra/superset/Dockerfile`、`housing_price_system/Makefile` |

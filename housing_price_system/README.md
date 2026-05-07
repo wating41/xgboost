@@ -73,6 +73,7 @@ python -m housing_price_system.scripts.cli ingest geocode-communities \
 - Apache Superset：数据看板和误差分析。
 - Prefect：采集、特征、训练任务调度。
 - PostGIS：业务数据库。
+- Portal：统一入口页。
 
 启动入口：
 
@@ -80,7 +81,26 @@ python -m housing_price_system.scripts.cli ingest geocode-communities \
 cd housing_price_system
 make web-env
 make web-config
+make web-build
 make web-up
+```
+
+体验入口：
+
+```text
+http://localhost:8090
+```
+
+写入一条 MLflow 样例实验：
+
+```bash
+make demo-mlflow
+```
+
+运行一条 Prefect 样例流程：
+
+```bash
+make demo-prefect
 ```
 
 详见 `docs/web_stack.md`。

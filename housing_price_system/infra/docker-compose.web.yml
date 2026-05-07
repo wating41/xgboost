@@ -42,7 +42,11 @@ services:
         condition: service_healthy
 
   superset:
-    image: ${SUPERSET_IMAGE:-apache/superset:latest}
+    build:
+      context: ./superset
+      args:
+        SUPERSET_BASE_IMAGE: ${SUPERSET_BASE_IMAGE:-apache/superset:latest}
+    image: housing-superset-local:latest
     container_name: housing-superset
     environment:
       SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-change-me-in-local-env}
@@ -53,19 +57,20 @@ services:
       - /bin/bash
       - -lc
       - |
-        superset db upgrade &&
-        superset fab create-admin \
+        /app/.venv/bin/superset db upgrade &&
+        /app/.venv/bin/superset fab create-admin \
           --username "$$ADMIN_USERNAME" \
           --firstname Housing \
           --lastname Admin \
           --email "$$ADMIN_EMAIL" \
           --password "$$ADMIN_PASSWORD" || true &&
-        superset init &&
-        superset run -h 0.0.0.0 -p 8088
+        /app/.venv/bin/superset init &&
+        /app/.venv/bin/superset run -h 0.0.0.0 -p 8088
     ports:
       - "${SUPERSET_HOST_PORT:-8088}:8088"
     volumes:
       - housing_superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
     depends_on:
       postgis:
         condition: service_healthy
@@ -78,9 +83,22 @@ services:
       - "${PREFECT_HOST_PORT:-4200}:4200"
     volumes:
       - housing_prefect_data:/root/.prefect
+      - ../..:/workspace:ro
     depends_on:
       postgis:
         condition: service_healthy
+
+  portal:
+    image: ${PORTAL_IMAGE:-nginx:1.27-alpine}
+    container_name: housing-portal
+    ports:
+      - "${PORTAL_HOST_PORT:-8090}:80"
+    volumes:
+      - ../portal:/usr/share/nginx/html:ro
+    depends_on:
+      - mlflow
+      - superset
+      - prefect
 
 volumes:
   housing_postgis_data:
